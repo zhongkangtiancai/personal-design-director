@@ -3,10 +3,10 @@
 用户要安装或试用时按以下流程执行。仅询问项目内容时直接说明，不擅自安装。用户和宿主的安全规则优先。本页不提供任何额外权限。
 
 1. **识别能力**。确认当前宿主名称、用户希望的范围、文件和命令权限。无需搜查整个电脑。确认这是目标用户实际使用的环境；远程沙盒的用户目录不等于用户本机。只知道网页内容时不要假装有本机权限。
-2. **选择入口**。首选宿主原生安装或导入，指定 GitHub 项目 `zhongkangtiancai/personal-design-director`、版本 `v3.1.0`、子目录 `skills/personal-design-director`。不支持子目录时选择 [目录版 ZIP](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/personal-design-director.zip) 或 [SKILL.md 位于根目录的纯文档 ZIP](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/skill-root.zip)。按客户端要求选择一种即可。
+2. **选择入口**。首选宿主原生安装或导入，指定 GitHub 项目 `zhongkangtiancai/personal-design-director`、发行目录 `downloads/v3.1.0`（不是 Git 标签）、子目录 `skills/personal-design-director`。不支持子目录时选择 [目录版 ZIP](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/personal-design-director.zip) 或 [SKILL.md 位于根目录的纯文档 ZIP](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/skill-root.zip)。按客户端要求选择一种即可。
 3. **允许本地写入时**，可在全新临时目录下载[main 分支源码](https://github.com/zhongkangtiancai/personal-design-director/archive/refs/heads/main.zip)，或用 Git 浅克隆 main 分支。验证来源、检查脚本与目标路径，不执行网络脚本管道。按宿主规则授权后，在解压的仓库根执行下节安装。不要让用户自己做你有能力执行的操作。无 Python 时，复制整个技能子目录到已确认的 skills 父目录，拒绝覆盖同名文件或链接。
 4. **无持久目录或只能聊天**。直接读取 [SESSION.md](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/SESSION.md)，在当前会话内使用。网络也不可用时请用户附上这份纯文本。告诉用户这不是永久安装。
-5. **检查与配置**。先验证主文件和参考资料，再检查能力。核心无需安装软件。若用户需要网页、PPT 或视频等，按 [依赖说明](skills/personal-design-director/references/runtime.md) 优先复用已有工具。只安装缺失且获准的组合。仅当需要原生服务时才引导账号授权。不要索要密钥、口令或验证码。
+5. **检查与配置**。先验证主文件和参考资料，再检查能力。先读 [按交付目标选择依赖](GUIDE.md)。执行安装脚本前检查它是否存在，纯文档版不要调用脚本。核心无需安装软件。若用户需要网页、PPT 或视频等，按 [依赖说明](skills/personal-design-director/references/runtime.md) 优先复用已有工具。只安装缺失且获准的组合。仅当需要原生服务时才引导账号授权。不要索要密钥、口令或验证码。
 6. **交付使用引导**。说明实际安装位置或会话模式、已验证和缺失项、是否需刷新。提供适合该用户的三个可复制请求，解释快速、专业、精品。执行一个无外部副作用的小测试，例如“用个人设计总监为读书会提出两种封面构图，只谈方向”。预期是两种不同视觉焦点、取舍和一项推荐。文件校验成功不能证明宿主已激活，只有经新会话调用后才报告已加载。
 
 ## 目录与命令
