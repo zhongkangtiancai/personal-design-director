@@ -1,0 +1,30 @@
+"""Build fresh release files into a new directory. Run from repository root."""
+import hashlib
+from pathlib import Path
+import zipfile
+import sys
+
+out=Path(sys.argv[1])
+out.mkdir(parents=True,exist_ok=False)
+root=Path("skills/personal-design-director")
+for name,lite in [("personal-design-director.zip",False),("skill-root.zip",True)]:
+    paths=[root/"SKILL.md",*sorted((root/"references").glob("*.md"))]
+    if not lite:
+        paths.extend([root/"agents/openai.yaml",root/"scripts/setup.py",root/"scripts/motion.mjs",root/"scripts/cases.mjs"])
+    prefix="" if lite else root.name+"/"
+    with zipfile.ZipFile(out/name,"x",zipfile.ZIP_DEFLATED) as z:
+        for p in paths:
+            data=p.read_text("utf8")
+            if lite and p.name=="runtime.md":
+                data="# 纯文档模式\n本包没有可执行脚本。只用宿主已有的工具，忽略其他文档的本地脚本步骤。缺少能力时说明限制。"
+            if lite and p.name=="cases.md":
+                data=data.split("## 运行环境")[0]+"## 观察与迁移\n"+data.split("## 观察 → 提炼 → 试验")[-1]
+            z.writestr(prefix+p.relative_to(root).as_posix(),data)
+        for legal in ("LICENSE","NOTICE.md"):
+            z.write(legal,prefix+legal)
+    with zipfile.ZipFile(out/name) as z:
+        assert z.testzip() is None and prefix+"SKILL.md" in z.namelist()
+        if lite: assert not any(p.startswith("scripts/") for p in z.namelist())
+(out/"SESSION.md").write_bytes(Path("SESSION.md").read_bytes())
+(out/"SHA256SUMS.txt").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(out.iterdir())),encoding="ascii")
+
