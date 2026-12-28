@@ -30,7 +30,8 @@ def main():
     parent = args.skills_dir.expanduser() if args.skills_dir else Path.home() / ROOTS[args.host]
     target = parent.resolve() / NAME
     manifest = inventory(SRC)
-    for rel in ["SKILL.md", "references/runtime.md", "scripts/setup.py"]:
+    for rel in ["SKILL.md", "references/runtime.md", "references/studio.md",
+                "scripts/setup.py", "scripts/studio.py", "scripts/proof.py"]:
         if Path(rel) not in manifest:
             raise ValueError("Incomplete source: " + rel)
     print("Target:", target)

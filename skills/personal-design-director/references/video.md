@@ -8,6 +8,8 @@
 - HTML 场景、动态文字、网页转片优先 HyperFrames，按需读 hyperframes、hyperframes-cli、website-to-hyperframes 或 gsap。React 组件、数据动画、重复生成多版本优先 Remotion，按需读 remotion-create、remotion-best-practices、remotion-render。沿用现有工程，渲染前确认运行依赖和适用授权。
 - 有声音需求时可用 audiogen:generate-audio 做旁白、音乐、环境声或音效。检查素材使用权、读音和保密要求。禁止擅自上传私密录屏或使用未经授权的声音。静音场景让字幕与视觉本身传达主旨。
 
+遇到动态字、转场、配乐或节奏问题时，可用 [动效导演与审片](studio.md) 先做一段短试镜。现有平台的渲染和许可约束保持有效。
+
 ## 按时间设计
 
 1. 从平台、时长、横竖比例、播放是否有声、观众下一步行动反推脚本。用户未指定时按观看场景暂定并说明。将每段写成“起止时间｜观众理解什么｜画面与运动｜旁白与字幕｜声音｜素材来源”。保持时间连续，转场重叠计入总长。

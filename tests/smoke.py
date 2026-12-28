@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(dir=".") as folder:
     target=root/skill.name
     setup=str(target/"scripts/setup.py")
     run(setup,"doctor")
-    for profile in ["office","web","video","motion"]:
+    for profile in ["office","web","video","motion","studio"]:
         assert b"PLAN ONLY" in run(setup,"install",profile)
     f=target/"SKILL.md"
     f.write_text("custom",encoding="utf8")

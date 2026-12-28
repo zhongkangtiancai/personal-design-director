@@ -1,0 +1,3 @@
+73915eb536b74502dbd56813c1556f9e1ef37a40300474481eba943518ee6bb5  personal-design-director.zip
+26cdcfcf0d801bf67bfdf8cedebdc85fec83675fd1f673a76740ad77b1fae029  SESSION.md
+d055ce9ead45211e35ed8b5a36e6d72524a756d1168fd3caff983e83e53664a2  skill-root.zip

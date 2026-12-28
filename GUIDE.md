@@ -7,17 +7,17 @@
 | 当前条件 | 操作 | 如何判断成功 |
 |---|---|---|
 | 智能体能联网、写入你的实际设备 | 复制 [首页](README.md) 的安装请求，交给它执行 [安装指引](AGENT_INSTALL.md) | 它能报告真实路径、文件校验和仍需手动完成的操作 |
-| 客户端可以读取技能文件夹 | [下载目录版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/personal-design-director.zip)，解压至技能父目录 | 最终路径是 `skills/personal-design-director/SKILL.md`，只有一层同名目录 |
-| 平台要求 ZIP 根目录直接放 SKILL.md | [导入纯文档版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/skill-root.zip) | 平台识别技能。此包不含脚本，跳过安装脚本、案例抽帧脚本及 OpenMotion 桥接命令 |
+| 客户端可以读取技能文件夹 | [下载目录版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.2.0/personal-design-director.zip)，解压至技能父目录 | 最终路径是 `skills/personal-design-director/SKILL.md`，只有一层同名目录 |
+| 平台要求 ZIP 根目录直接放 SKILL.md | [导入纯文档版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.2.0/skill-root.zip) | 平台识别技能。此包不含脚本，跳过安装脚本、案例抽帧脚本及 OpenMotion 桥接命令 |
 | 只能聊天或远程沙盒不能写本机 | 使用会话版 | 本轮能按要求选稿，不承诺跨会话保留 |
 
-WorkBuddy、Claude Code、Cursor、Codex 有[目录与命令对照表](AGENT_INSTALL.md)。豆包工作等产品请以当前版本开放的导入能力为准。下载文件可对照 [SHA256 清单](downloads/v3.1.0/SHA256SUMS.txt) 验证，Windows 使用 Get-FileHash，macOS 使用 shasum -a 256。
+WorkBuddy、Claude Code、Cursor、Codex 有[目录与命令对照表](AGENT_INSTALL.md)。豆包工作等产品请以当前版本开放的导入能力为准。下载文件可对照 [SHA256 清单](downloads/v3.2.0/SHA256SUMS.txt) 验证，Windows 使用 Get-FileHash，macOS 使用 shasum -a 256。
 
 **安装后用一分钟试一下。** 刷新技能列表或新开对话。要求“用个人设计总监给城市读书会做两版封面构图，只谈方向”。期待看到不同的视觉焦点、取舍和推荐。如果只收到一串形容词，检查技能是否启用、路径是否多套一层，以及当前工作区是否能读取它。部分宿主可用 `$personal-design-director` 或 `/personal-design-director` 显式调用。文件校验成功与宿主加载成功要分别确认。
 
 ## 按目标选择依赖
 
-已有同等能力就直接复用。以下四个可选组合可独立安装。运行安装助手需要 Python 3.9+，其中 motion 需要 Python 3.12+。手动复制核心技能无需 Python。
+已有同等能力就直接复用。以下五个可选组合可独立安装。运行安装助手需要 Python 3.9+，其中 motion 需要 Python 3.12+，studio 需要 Python 3.11+。手动复制核心技能无需 Python。
 
 | 我需要 | 先具备什么 | 可选组合与自动安装内容 | 还要验证什么 |
 |---|---|---|---|
@@ -27,9 +27,10 @@ WorkBuddy、Claude Code、Cursor、Codex 有[目录与命令对照表](AGENT_INS
 | 网页交互与浏览器自检 | Node.js 22.18+、npm | web · Playwright、Chromium、GSAP | 实测视口、焦点和关键路径；Linux 可能另需系统库 |
 | 程序化视频渲染 | Node.js 22.18+、npm | video · Remotion、React、渲染浏览器 | 实际渲染、播放与 [许可](https://www.remotion.dev/docs/license) |
 | 参考检索与工程交换 | Python 3.12+、Node.js 22.18+、npm | motion · OpenMotion 0.2.1 本地目录与工程桥接 | 抽帧另需 FFmpeg，媒体参数检查另需 FFprobe；在线预览可能失效 |
+| 中文动效字、配乐比较与审片 | Python 3.11+（推荐 3.12）、venv、pip、FFmpeg 含 libx264 与 ebur128、FFprobe、字体 | studio · 固定 Cinetic Studio 3.1.0、Python 隔离依赖与 Playwright Chromium | 用授权中文字体跑 4 秒试镜，再验证实际音源和目标播放器 |
 | Figma 云端协作 | 宿主提供连接、用户授权、目标文件权限 | 由用户接入，未捆绑 | 单独验证读取与写入，桌面端安装不能证明已连接 |
 
-**video 和 motion 可以分开用。** 想把数据做成短片，先看 video；想研究案例，先看 motion。HyperFrames、其他设计技能、桌面软件、模型、音乐与账号不会随核心技能自动安装。
+**studio、video 和 motion 可以分开用。** 动效试镜或剪辑诊断可单独选 studio。 想把数据做成短片，先看 video；想研究案例，先看 motion。HyperFrames、其他设计技能、桌面软件、模型、音乐与账号不会随核心技能自动安装。
 
 ## 如何按需安装
 
@@ -42,22 +43,43 @@ python -B scripts/setup.py doctor
 python -B scripts/setup.py install office
 ```
 
-确认下载来源、磁盘空间和安装范围后，再执行安装和检查。把两处 office 换为 web、video 或 motion 即可选择对应组合。
+确认下载来源、磁盘空间和安装范围后，再执行安装和检查。把两处 office 换为 web、video、motion 或 studio 即可选择对应组合。
 
 ```sh
 python -B scripts/setup.py install office --yes
 python -B scripts/setup.py check office
 ```
 
-- **写到哪里**　各组合位于 `~/.personal-design-director/3.1.0/` 下的同名目录。office 使用独立 Python 环境，其他组合使用各自的 node_modules。安装会访问 PyPI、npm 或浏览器分发服务，浏览器及包管理器还可能写入用户缓存。
+- **写到哪里**　各组合位于 `~/.personal-design-director/3.2.0/` 下的同名目录。office 和 studio 分别使用独立 Python 环境，其他组合使用各自的 node_modules。安装会按需访问 GitHub、PyPI、npm 或浏览器分发服务，浏览器及包管理器还可能写入用户缓存。
 - **如何调用**　[运行环境说明](skills/personal-design-director/references/runtime.md) 列出了 Python、CLI 和 OpenMotion 路径。组合在独立目录，不会自动成为其他项目的全局依赖。
 - **检查到哪一步**　doctor 查看命令和目录。check 分别验证 PPT 对象创建、浏览器启动、视频模块加载或案例目录统计。仍需用真实文件验证交付效果。
 - **失败怎么办**　先看版本、网络、写入权限和磁盘。已有组合目录时助手只检查，不覆盖。中断后先备份并移开不完整目录再重试。不要关闭 TLS 校验或绕过企业策略。
 
+## 从零验证动态字
+
+在完整技能目录执行以下步骤。只想预览时停在第一行。获得安装许可后再运行后两行。
+
+```sh
+python -B scripts/setup.py install studio
+python -B scripts/setup.py install studio --yes
+python -B scripts/setup.py check studio
+```
+
+安装助手核对 [Cinetic Studio 3.1.0](https://github.com/Leonxlnx/cinetic/releases/tag/v3.1.0) 的官方压缩包 SHA-256，用独立环境安装指定版本的 NumPy、SciPy、Skia、HarfBuzz、OpenCV 和 Playwright。优先复用匹配的 Chromium。无需 API 密钥或 Node.js。手动配置过其他环境的用户可先尝试宿主工具。没有兼容二进制包或系统依赖时，其他工作流仍可使用。
+
+以下命令定位工具并生成无声 MP4。将字体示例替换成实际的中文 TTF 或 OTF 路径，输出选一个新的项目目录。正常结果为 4 秒、120 帧，同时写入 timing.json 和 cues.json。工具会实际解码检查。手动回放确认文字没有缺字、碰撞或跳动。
+
+```sh
+python -B scripts/studio.py paths
+python -B scripts/studio.py proof --font "FONT.otf" --text "让|想法|动起来" --times 0.2 0.8 1.4 --out test-shot
+```
+
+[更多动效、音乐和成片检查示例](skills/personal-design-director/references/studio.md)。试镜不附字体或音乐。纯文档版使用已有工具或输出时间表，无需安装上述依赖。
+
 ## 更新与移除
 
-先检查新版本变更和权限需求。备份旧技能与独立偏好，再用宿主技能管理器更新；手动安装请先将旧目录移出扫描区，验证新版后再决定是否保留旧版。卸载时仅移除该技能或使用宿主卸载入口。可选组合和独立账号连接不会随技能移除，确认无其他项目使用后再按需移除或断开授权。
+从 3.1 升级时先检查 [新版本变更](CHANGELOG.md) 和权限需求。独立运行环境保留原状。安装器检测到不同内容时会停下，不会替你覆盖偏好。备份旧技能与独立偏好，再用宿主技能管理器更新；手动安装请先将旧目录移出扫描区，验证新版后再决定是否保留旧版。卸载时仅移除该技能或使用宿主卸载入口。可选组合和独立账号连接不会随技能移除，确认无其他项目使用后再按需移除或断开授权。
 
 ## 验证范围
 
-发行前在独立临时目录验证离线复制、重复运行、冲突保护、文件完整性和诊断入口。具体客户端加载、不同平台权限、全部可选组合 的全新联网安装及商用许可均需接收方按环境核对。
+发行前在独立临时目录验证离线复制、重复运行、冲突保护、文件完整性和诊断入口。具体客户端加载、不同平台权限、全部可选组合的全新联网安装及商用许可均需接收方按环境核对。

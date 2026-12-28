@@ -11,10 +11,11 @@ import tarfile
 import urllib.request
 import venv
 
-BASE = Path.home() / ".personal-design-director" / "3.1.0"
+BASE = Path.home() / ".personal-design-director" / "3.2.0"
 NPM = "https://registry.npmjs.org"
 PIP = "https://pypi.org/simple"
-PROFILES = {"web": ["playwright@1.57.0", "gsap@3.15.0"],
+PROFILES = {"studio": ["cinetic-studio@3.1.0"],
+            "web": ["playwright@1.57.0", "gsap@3.15.0"],
             "video": ["remotion@4.0.551", "@remotion/cli@4.0.551",
                       "@remotion/renderer@4.0.551", "react@19.2.4", "react-dom@19.2.4"],
             "office": ["python-pptx==1.0.2", "Pillow>=11,<13"],
@@ -53,6 +54,14 @@ def main():
         return
     if not p:
         cli.error("Choose one profile")
+    if p == "studio":
+        script = Path(__file__).resolve().with_name("studio.py")
+        if not script.is_file():
+            sys.exit("Missing studio.py. Use the complete 3.2.0 skill directory.")
+        cmd = [sys.executable, "-B", "-X", "utf8", str(script), args.action]
+        if args.action == "install" and args.yes:
+            cmd.append("--yes")
+        sys.exit(subprocess.call(cmd))
     folder = BASE / p
     print(p, PROFILES[p], folder)
     if args.action == "install" and not args.yes:

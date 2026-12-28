@@ -1,10 +1,10 @@
-# 个人设计总监 · Personal Design Director
+# 个人设计总监 3.2 · Personal Design Director
 
 **说不清想要什么风格？先让 AI 用同一份内容做两版，看过再选。**
 
 把一句「有点像模板」变成具体的构图、排版和交互选择。适用于 PPT、网页、Figma、海报与视频。核心工作流零依赖，制作成品时按需接入工具。
 
-[免安装试用](SESSION.md) · [下载安装包](https://github.com/zhongkangtiancai/personal-design-director/tree/main/downloads/v3.1.0) · [安装与配置](GUIDE.md) · [场景示例](EXAMPLES.md) · [智能体安装入口](AGENT_INSTALL.md)
+[免安装试用](SESSION.md) · [下载安装包](https://github.com/zhongkangtiancai/personal-design-director/tree/main/downloads/v3.2.0) · [安装与配置](GUIDE.md) · [场景示例](EXAMPLES.md) · [智能体安装入口](AGENT_INSTALL.md)
 
 > 精品模式。做一张「城市读书会」报名封面，按钮写「留一个座位」。一版让人想走进来，一版让人想开口聊。先给我看样稿。
 
@@ -17,6 +17,16 @@
 **接下来你只需说**「选 A，椅子别动，标题小一点。再让我看看手机上按钮会不会被挡住。」
 
 这是用图像生成工具制作的静态示例。能否生成图片、实现按钮或导出视频，取决于你使用的智能体和已连接工具。
+
+## 3.2 · 同一句话，先看两种节奏
+
+![同一句「让想法动起来」，左边分组上移，右边逐字踩拍](docs/type-study.gif)
+
+左边先读懂，再揭晓动作。右边把重音交给最后三个字。这是用 3.2 的中文试镜工具制作的静音示例。正文、字重和字号相同，时间和动作可以单独改。
+
+> 精品模式。给「让想法动起来」做两支 3 秒动态字试镜。一支像新品发布会，一支像现场倒数。先让我选节奏，不展开整片。
+
+有两段可用音乐时，还可以固定画面、匹配音量，做一页 A/B 试听。已有成片时，给出最值得复看的几秒和理由。[看 3.2 更新](CHANGELOG.md) · [动效与试听方法](skills/personal-design-director/references/studio.md)
 
 ## 把这段话发给你的智能体
 
@@ -43,10 +53,12 @@ flowchart TD
     D -->|方向已定| G
     G --> H["PPT 与平面<br/>演示工具或图像工具"]
     G --> I["网页与原型<br/>HTML、GSAP 或 Figma"]
-    G --> J["动效与视频<br/>HyperFrames 或 Remotion"]
+    G --> J["动效与视频<br/>OpenMotion 案例研究（按需）"]
+    J --> N["关键镜头与音画试验<br/>Cinetic Studio 或宿主工具"]
+    N --> O["保留主渲染器<br/>HyperFrames、Remotion 或其他工具"]
     H --> K["按目标尺寸检查、操作或回放"]
     I --> K
-    J --> K
+    O --> K
     K -->|发现问题| L["只改问题区域，再复测"]
     L --> K
     K -->|达到约定标准| M["交付作品，列出验证范围与限制"]
@@ -66,6 +78,8 @@ flowchart TD
 | 视觉与品牌设计师 | 同一品牌换了媒介还认得出吗？ | 字体与色彩规则、UI/UX Pro Max、[Figma](skills/personal-design-director/references/figma.md) | 保持识别度的横版、竖版或可编辑稿 |
 | 交互设计师 | 用户下一步能顺利完成吗？ | HTML/CSS、GSAP、Playwright、Figma 原型 | 可试用的关键路径和异常恢复 |
 | 视频导演 | 好看的参考片究竟好在哪里？ | [OpenMotion 案例研究](skills/personal-design-director/references/cases.md)、分镜、Remotion、FFmpeg | 带时间依据的创意选择与短试片 |
+| 动效导演 | 哪个字该在鼓点落下？ | [Cinetic Studio 动效试镜](skills/personal-design-director/references/studio.md)、中文字形与时间标记 | 同一句话的节奏对照与可复用参数 |
+| 声音与剪辑 | 是音乐更好，还是仅仅更响？ | 配乐等响度对比、节奏分析、FFmpeg | 可选本地试听页、需复查的时间码 |
 | 审稿人 | 交付前还有哪些问题？ | Impeccable、截图、浏览器操作、成片回放 | 具体到页面、节点或时间码的修改和复测结果 |
 
 ## 先选一件你现在就想做的事
@@ -77,13 +91,13 @@ flowchart TD
 | 产品即将发布 | 用同一套品牌语言做发布会封面、网页首屏和六秒试片。三处都要让人记住同一个卖点。 |
 | 旧稿总改不到位 | 保留品牌色和原文。用同一页做两次对照，分别只改层级、只改间距，让我看出差别。 |
 
-[查看 8 个完整任务示例，包括追问方式和验收标准](EXAMPLES.md)
+[查看 10 个完整任务示例，包括追问方式和验收标准](EXAMPLES.md)
 
 ## 需要装什么？
 
 - **先体验** · 能聊天就能用 [会话版](SESSION.md) 讨论方向、诊断和分镜。无需 Python、Node 或 API Key。
 - **长期使用** · 支持技能的客户端可以导入。WorkBuddy、Claude Code、Cursor 和 Codex 有常见目录方案。豆包工作及其他平台按实际导入能力选择，无法安装时用会话版。
-- **制作文件** · 先用现有工具。可选安装助手分别提供 PPTX、浏览器测试、视频渲染、案例检索四组依赖。[按目标查看安装与验收表](GUIDE.md)
+- **制作文件** · 先用现有工具。可选安装助手分别提供 PPTX、浏览器测试、视频渲染、案例检索、动效审片五组依赖。[按目标查看安装与验收表](GUIDE.md)
 
 纯聊天环境无法替你写入本机。Figma 需要单独授权，图片、配音等服务可能有费用。没有逐一实测所有客户端。只有实际渲染、操作或回放过的部分才应报告为已验证。
 
