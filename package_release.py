@@ -1,44 +1,68 @@
-"""Build fresh release files into a new directory. Run from repository root."""
-import hashlib
+"""Build a fresh full and script-free edition from a clean, reviewed release tree."""
 from pathlib import Path
-import zipfile
+import hashlib
 import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-out=Path(sys.argv[1])
-out.mkdir(parents=True,exist_ok=False)
-root=Path("skills/personal-design-director")
-def write_member(z, name, data):
-    # Do not bake packaging time, platform attributes or local paths into the ZIP.
-    info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
-    info.create_system = 3
-    info.external_attr = 0o100644 << 16
-    z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+ROOT = Path(__file__).resolve().parent
+SKILL = ROOT / "skills" / "personal-design-director"
+REFERENCES = ("cases", "direction", "figma", "method", "preferences", "review",
+              "runtime", "studio", "video", "visual")
+SCRIPTS = ("cases.mjs", "motion.mjs", "proof.py", "setup.py", "studio.py", "profiles.py", "check_copy.py")
+LEGAL = ("LICENSE", "NOTICE.md")
 
-for name,lite in [("personal-design-director.zip",False),("skill-root.zip",True)]:
-    paths=[root/"SKILL.md",*sorted((root/"references").glob("*.md"))]
+
+def lite_text(path, text):
+    if path == "references/runtime.md":
+        return ("# 纯文档模式\n\n本包没有可执行脚本。使用宿主已经提供且获准的工具。"
+                "缺少能力时说明范围，用方向、分镜、规范或复核建议继续。\n")
+    if path == "references/cases.md":
+        head, rest = text.split("## 运行环境\n")
+        marker = "## 观察 → 提炼 → 试验\n"
+        text = head + marker + rest.split(marker)[1]
+    if path == "references/video.md":
+        text, _ = text.split("**目录版或源码版**")
+    if path in ("references/studio.md", "references/review.md"):
+        text, _ = text.split("## 本地工具（完整包）")
+    if "scripts/" in text or "scripts\\" in text:
+        raise ValueError("Script reference in documentation edition: " + path)
+    return text.rstrip() + "\n"
+
+
+def members(lite):
+    paths = ["SKILL.md", *("references/" + n + ".md" for n in REFERENCES)]
     if not lite:
-        paths.extend([root/"agents/openai.yaml",root/"scripts/setup.py",root/"scripts/motion.mjs",
-                      root/"scripts/cases.mjs",root/"scripts/studio.py",root/"scripts/proof.py"])
-    prefix="" if lite else root.name+"/"
-    with zipfile.ZipFile(out/name,"x",zipfile.ZIP_DEFLATED) as z:
-        for p in paths:
-            data=p.read_text("utf8")
-            if lite and p.name=="runtime.md":
-                data="# 纯文档模式\n本包没有可执行脚本。只用宿主已有的工具，忽略其他文档的本地脚本步骤。缺少能力时说明限制。"
-            if lite and p.name=="cases.md":
-                data=data.split("## 运行环境")[0]+"## 观察与迁移\n"+data.split("## 观察 → 提炼 → 试验")[-1]
-            if lite and p.name=="video.md":
-                data=data.split("**目录版或源码版**")[0].rstrip()+"\n"
-            if lite and p.name=="studio.md":
-                data=data.split("## 本地工具（完整包）")[0].rstrip()+"\n\n纯文档版跳过本地脚本，按宿主能力交付。\n"
-            if lite and "scripts/" in data:
-                raise ValueError(f"Script reference in docs-only build: {p}")
-            write_member(z,prefix+p.relative_to(root).as_posix(),data)
-        for legal in ("LICENSE","NOTICE.md"):
-            write_member(z,prefix+legal,Path(legal).read_text("utf8"))
-    with zipfile.ZipFile(out/name) as z:
-        assert z.testzip() is None and prefix+"SKILL.md" in z.namelist()
-        if lite: assert not any(p.startswith("scripts/") for p in z.namelist())
-(out/"SESSION.md").write_bytes(Path("SESSION.md").read_bytes())
-(out/"SHA256SUMS.txt").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(out.iterdir())),encoding="ascii")
+        paths.extend(["agents/openai.yaml", *("scripts/" + n for n in SCRIPTS)])
+    for path in paths + list(LEGAL):
+        root = ROOT if path in LEGAL else SKILL
+        file = root / path
+        if file.is_symlink() or file.resolve() != root.resolve() / path:
+            raise ValueError("Linked release input: " + path)
+        text = file.read_text("utf-8")
+        yield path, (lite_text(path, text) if lite else text).encode("utf-8")
 
+
+def write_zip(dest, lite):
+    prefix = "" if lite else SKILL.name + "/"
+    with ZipFile(dest, "x") as archive:
+        for name, data in members(lite):
+            info = ZipInfo(prefix + name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+    with ZipFile(dest) as archive:
+        assert archive.testzip() is None and prefix + "SKILL.md" in archive.namelist()
+
+
+def main(out):
+    out.mkdir(parents=True, exist_ok=False)
+    write_zip(out / "personal-design-director.zip", False)
+    write_zip(out / "skill-root.zip", True)
+    (out / "SESSION.md").write_bytes((ROOT / "SESSION.md").read_text("utf-8").encode())
+    lines = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n"
+             for p in sorted(out.iterdir())]
+    (out / "SHA256SUMS.txt").write_bytes("".join(lines).encode("ascii"))
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

@@ -12,7 +12,9 @@ import urllib.request
 import venv
 from zipfile import ZipFile, BadZipFile
 
-ROOT = Path.home() / ".personal-design-director" / "3.2.0" / "studio"
+from profiles import profile
+
+ROOT = profile("studio")
 VERSION = "3.1.0"
 URL = f"https://github.com/Leonxlnx/cinetic/releases/download/v{VERSION}/cinetic-studio.zip"
 DIGEST = "02002d7b93f9a4eee246006b34746c491c5410167f2be2ded55e5d8ae8942e74"
@@ -163,6 +165,8 @@ def main():
         installer.add_argument("--wheels", type=Path)
         opts = installer.parse_args(extra)
         print("Studio", VERSION, ROOT, URL, PACKAGES, "and Playwright Chromium (reuse if available)")
+        if ROOT.exists():
+            print("Existing runtime: verification only. No new installation.")
         if opts.yes:
             install(ROOT, opts.archive, opts.wheels)
         else:

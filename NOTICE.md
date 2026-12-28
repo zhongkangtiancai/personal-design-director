@@ -6,4 +6,6 @@
 
 本仓库仅分发原创工作流、说明与辅助代码。使用者需独立确认相关许可、数据合规、参考素材的使用权及费用。公开可访问不等于可直接转载。未经允许不要上传第三方或机密材料。
 
-动效组合从 [Leonxlnx/cinetic v3.1.0](https://github.com/Leonxlnx/cinetic/releases/tag/v3.1.0) 单独安装 Cinetic Studio，并保留上游 LICENSE.txt。第三方代码、发行影片和音乐均未打入本仓库的技能包。首页中文试镜由本项目脚本生成，使用 [Source Han Sans](https://github.com/adobe-fonts/source-han-sans) 的字形，不分发字体文件。使用其他字体、音轨或视频前要核对各自的授权。
+动效组合从 [Leonxlnx/cinetic v3.1.0](https://github.com/Leonxlnx/cinetic/releases/tag/v3.1.0) 单独安装 Cinetic Studio，并保留上游 LICENSE.txt。第三方代码、发行影片和音乐均未打入本仓库的技能包。既有中文试镜示意由本项目脚本生成，使用 [Source Han Sans](https://github.com/adobe-fonts/source-han-sans) 的字形，不分发字体文件。使用其他字体、音轨或视频前要核对各自的授权。
+
+3.3 参考 [Cinetic Studio 的导演指南](https://github.com/Leonxlnx/cinetic/blob/v3.1.0/skills/cinetic-studio/SKILL.md)及[独立试用方法](https://github.com/Leonxlnx/cinetic/blob/v3.1.0/docs/studio-previews.md)，在多媒介设计场景中独立编写工作流与测试。几何示例由本项目的 Canvas 源码生成，使用可选 Studio 逐帧导出，无外部音轨。测试题和示例图仅作为项目说明，不随技能安装。

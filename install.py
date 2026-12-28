@@ -13,7 +13,7 @@ ROOTS = {"workbuddy": ".workbuddy/skills", "codex": ".agents/skills", "cursor": 
 def inventory(root):
     result = {}
     for p in sorted(root.rglob("*")):
-        if p.is_symlink():
+        if p.is_symlink() or getattr(p, "is_junction", lambda: False)():
             raise ValueError("Unexpected link: " + p.name)
         if p.is_file() and "__pycache__" not in p.parts:
             result[p.relative_to(root)] = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -31,11 +31,12 @@ def main():
     target = parent.resolve() / NAME
     manifest = inventory(SRC)
     for rel in ["SKILL.md", "references/runtime.md", "references/studio.md",
+                "references/direction.md", "references/review.md", "scripts/check_copy.py", "scripts/profiles.py",
                 "scripts/setup.py", "scripts/studio.py", "scripts/proof.py"]:
         if Path(rel) not in manifest:
             raise ValueError("Incomplete source: " + rel)
     print("Target:", target)
-    if target.is_symlink():
+    if target.is_symlink() or getattr(target, "is_junction", lambda: False)():
         raise ValueError("Refusing a linked destination")
     if target.exists():
         if not target.is_dir() or inventory(target) != manifest:
@@ -64,4 +65,3 @@ if __name__ == "__main__":
         main()
     except (ValueError, OSError) as e:
         sys.exit(str(e))
-

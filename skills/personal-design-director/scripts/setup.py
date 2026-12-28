@@ -11,7 +11,7 @@ import tarfile
 import urllib.request
 import venv
 
-BASE = Path.home() / ".personal-design-director" / "3.2.0"
+from profiles import profile
 NPM = "https://registry.npmjs.org"
 PIP = "https://pypi.org/simple"
 PROFILES = {"studio": ["cinetic-studio@3.1.0"],
@@ -50,22 +50,24 @@ def main():
         for exe in ["node","npm","ffmpeg","ffprobe"]:
             print(exe, "found" if shutil.which(exe) else "not on PATH")
         for name in PROFILES:
-            print(name, "present; use check" if (BASE/name).is_dir() else "not managed")
+            folder = profile(name)
+            print(name, "present; use check" if folder.is_dir() else "not managed", folder)
         return
     if not p:
         cli.error("Choose one profile")
     if p == "studio":
         script = Path(__file__).resolve().with_name("studio.py")
         if not script.is_file():
-            sys.exit("Missing studio.py. Use the complete 3.2.0 skill directory.")
+            sys.exit("Missing studio.py. Use the complete 3.3.0 skill directory.")
         cmd = [sys.executable, "-B", "-X", "utf8", str(script), args.action]
         if args.action == "install" and args.yes:
             cmd.append("--yes")
         sys.exit(subprocess.call(cmd))
-    folder = BASE / p
+    folder = profile(p)
     print(p, PROFILES[p], folder)
     if args.action == "install" and not args.yes:
-        print("PLAN ONLY. web and video also download a browser. Use --yes after approval.")
+        print("PLAN ONLY. Existing directory: verify only." if folder.exists() else
+              "PLAN ONLY. web and video also download a browser. Use --yes after approval.")
         return
     npm = shutil.which("npm")
     node = shutil.which("node")
@@ -106,6 +108,5 @@ def main():
 if __name__=="__main__":
     try:
         main()
-    except (subprocess.CalledProcessError,OSError,tarfile.TarError) as e:
+    except (subprocess.CalledProcessError,OSError,ValueError,tarfile.TarError) as e:
         sys.exit("Profile unavailable. No automatic overwrite. "+str(e))
-

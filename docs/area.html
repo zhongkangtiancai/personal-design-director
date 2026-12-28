@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周长与面积 · 个人设计总监跨媒介测试</title>
+<style>
+:root{--paper:#faf8ef;--ink:#102f3a;--red:#a93427;--green:#136455}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(92%,980px);margin:auto;padding:4.6vh 0}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{font-size:14px;border-bottom:1px solid;padding-bottom:12px}
+header small{font:15px Georgia,serif;letter-spacing:.16em}
+h1{font-size:clamp(27px,4.4vw,54px);letter-spacing:-.04em;margin:.5em 0 .12em;line-height:1.3}
+p{margin:0 0 1.5em}
+canvas{display:block;width:100%;height:auto}
+.actions{margin-top:22px}
+.controls{display:flex;gap:8px}
+button{line-height:1.5;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:10px 20px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+output{font-size:18px;font-weight:bold}
+footer{margin-top:28px;border-top:1px solid;padding-top:14px;font-size:14px}
+footer span{max-width:56em}
+@media(max-width:680px){.actions{gap:12px}button{padding:8px 14px}header{font-size:12px}header small{font-size:12px}p{font-size:15px}main{padding:22px 0}}
+</style>
+<main>
+<header><b>形状实验室　 /　平面几何</b><small>01　AREA</small></header>
+<h1>同一根绳，能围多大？</h1>
+<p>周长固定为 12 个单位。选一种围法，再数一数里面的方格。</p>
+<canvas width="1080" height="540" role="img" aria-label="横纵间距相等的正方形网格，绳圈围出的长方形由下方按钮控制。"></canvas>
+<div class="actions">
+<div class="controls" role="group" aria-label="选择长和宽">
+<button type="button" aria-pressed="true">5 × 1</button>
+<button type="button" aria-pressed="false">4 × 2</button>
+<button type="button" aria-pressed="false">3 × 3</button>
+</div>
+<output aria-live="polite">5 × 1 ＝ 5 平方单位</output>
+</div>
+<footer><span>试一试　让长边缩短 1 个单位，同时让短边增加 1 个单位。哪一个量没变？</span><b>一格为 1 平方单位</b></footer>
+</main>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const ink='#102f3a',paper='#faf8ef',red='#a93427',green='#136455',mint='#bce6ce';
+const buttons=Array.from(document.querySelectorAll('button'));
+const result=document.querySelector('output');
+const fps=24,frames=192;
+const clip=x=>Math.max(0,Math.min(1,x));
+function ease(x){let a=clip(x);return a*a*a*(10+a*(6*a-15))}
+function type(text,x,y,size,color=ink,weight=600,align='left'){
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=weight+' '+size+'px "Microsoft YaHei", "PingFang SC", sans-serif';ctx.fillText(text,x,y);
+}
+function line(x,y,u,v,color,width){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;
+  ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+}
+function rect(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
+function drawScene(side,film=false){
+  const len=6-side,u=104,ox=87,oy=430;
+  const x=ox+u*len, y=oy-u*side;
+  const stable=Math.abs(side-Math.round(side))<.00001;
+  rect(0,0,1080,540,'#f0f0e5');
+  rect(ox,y,u*len,u*side,mint);
+  for(let i=0;i<=5;i++)line(ox+i*u,oy-3*u,ox+i*u,oy,'#98b6ab',1.6);
+  for(let i=0;i<=3;i++)line(ox,oy-i*u,ox+5*u,oy-i*u,'#98b6ab',1.6);
+  if(stable){
+    for(let i=0;i<Math.round(side);i++)for(let j=0;j<Math.round(len);j++){
+      type(String(i*Math.round(len)+j+1),ox+(j+.5)*u,oy-(i+.5)*u,33,green,600,'center');
+    }
+  }
+  ctx.strokeStyle=red;ctx.lineWidth=7;ctx.lineJoin='round';ctx.strokeRect(ox,y,x-ox,oy-y);
+  for(let i=0;i<12;i++){
+    const a=Math.min(i,len)-clip((i-6)/len)*len;
+    const b=clip((i-len)/side)*side-clip((i-6-len)/side)*side;
+    ctx.fillStyle=paper;ctx.strokeStyle=red;ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(ox+a*u,oy-b*u,7.5,0,Math.PI*2);ctx.fill();ctx.stroke()
+  }
+  if(stable){
+    type(String(Math.round(len)),(x+ox)/2,oy+47,32,ink,600,'center');
+    type(String(Math.round(side)),ox-45,(oy+y)/2,32,ink,600,'center');
+  }
+  line(673,55,673,485,'#9cb1a8',1.6);
+  type('周长不变',734,102,34,red);
+  type('12',730,183,86,ink,700);type('单位',854,204,27,ink,500);
+  line(734,265,1010,265,'#9cb1a8',1.6);
+  type(film ? '面积变了吗？':'围出的面积',734,330,34,green);
+  if(stable){type(String(Math.round(len*side)),730,416,86,ink,700);type('平方单位',800,437,27,ink,500)}
+  else type('···',734,409,60,green);
+}
+function draw(frame){
+  const side=1+ease((frame-37)/23)+ease((frame-102)/23);
+  drawScene(side,true);
+}
+window.cinetic={canvas,fps,frames,draw};
+let current=1,job=0;
+buttons.forEach((node,i)=>node.addEventListener('click',()=>{
+  const next=i+1,start=current;
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  result.textContent=(6-next)+' × '+next+' ＝ '+(next*(6-next))+' 平方单位';
+  cancelAnimationFrame(job);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){current=next;drawScene(next);return}
+  const at=performance.now();
+  function transition(t){
+    current=start+(next-start)*ease((t-at)/580);drawScene(current);
+    if(t-at<580)job=requestAnimationFrame(transition)
+  }
+  job=requestAnimationFrame(transition)
+}));
+drawScene(1);
+</script>
+</html>

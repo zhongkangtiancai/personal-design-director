@@ -10,6 +10,9 @@ from unittest.mock import patch
 scripts = Path("skills/personal-design-director/scripts").resolve()
 
 
+sys.path.insert(0, str(scripts))
+
+
 def module(name):
     spec = importlib.util.spec_from_file_location("pdd_" + name, scripts / (name + ".py"))
     obj = importlib.util.module_from_spec(spec)
