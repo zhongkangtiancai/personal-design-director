@@ -8,7 +8,7 @@
 |---|---|---|
 | 智能体能联网、写入你的实际设备 | 复制 [首页](README.md) 的安装请求，交给它执行 [安装指引](AGENT_INSTALL.md) | 它能报告真实路径、文件校验和仍需手动完成的操作 |
 | 客户端可以读取技能文件夹 | [下载目录版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/personal-design-director.zip)，解压至技能父目录 | 最终路径是 `skills/personal-design-director/SKILL.md`，只有一层同名目录 |
-| 平台要求 ZIP 根目录直接放 SKILL.md | [导入纯文档版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/skill-root.zip) | 平台识别技能；此包没有安装和抽帧脚本 |
+| 平台要求 ZIP 根目录直接放 SKILL.md | [导入纯文档版](https://raw.githubusercontent.com/zhongkangtiancai/personal-design-director/main/downloads/v3.1.0/skill-root.zip) | 平台识别技能。此包不含脚本，跳过安装脚本、案例抽帧脚本及 OpenMotion 桥接命令 |
 | 只能聊天或远程沙盒不能写本机 | 使用会话版 | 本轮能按要求选稿，不承诺跨会话保留 |
 
 WorkBuddy、Claude Code、Cursor、Codex 有[目录与命令对照表](AGENT_INSTALL.md)。豆包工作等产品请以当前版本开放的导入能力为准。下载文件可对照 [SHA256 清单](downloads/v3.1.0/SHA256SUMS.txt) 验证，Windows 使用 Get-FileHash，macOS 使用 shasum -a 256。

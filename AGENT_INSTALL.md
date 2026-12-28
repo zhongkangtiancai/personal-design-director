@@ -29,6 +29,6 @@ python install.py --host cursor
 python install.py --host cursor --verify
 ```
 
-自定义目录使用 `python install.py --skills-dir "实际的技能父目录"`。若已存在其他版本，先报告差异，让用户决定是否备份、迁移，不静默替换。项目级安装可能进入版本控制，应事先明确范围。安装完成后可从安装位置读取 references/runtime.md。纯文档包不含脚本，按宿主已有能力执行。
+自定义目录使用 `python install.py --skills-dir "实际的技能父目录"`。若已存在其他版本，先报告差异，让用户决定是否备份、迁移，不静默替换。项目级安装可能进入版本控制，应事先明确范围。安装完成后可从安装位置读取 references/runtime.md。纯文档版 `skill-root.zip` 不含脚本。即使 3.1.0 包内的 `references/video.md` 列出了命令，也要跳过 OpenMotion 桥接，不调用 `scripts/motion.mjs`。可继续使用宿主已有能力交付分镜、动效规范和验收清单。
 
 兼容性依据见 [Claude Code](https://code.claude.com/docs/en/skills)、[Cursor](https://cursor.com/docs/context/skills)、[Codex](https://developers.openai.com/codex/skills)、[WorkBuddy 社区说明](https://developer.cloud.tencent.com/article/2794256)、[豆包开放平台](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。开放平台开发者上传和终端用户导入是两种不同权限。本项目未代用户上架。

@@ -23,7 +23,9 @@
 
 MOTION.md 建议每镜一行：起止时间｜视线焦点与构图｜运动方向、距离、曲线及停留｜转场衔接｜声音同步点｜素材来源和替代方案｜验收。写明目标比例、阅读时间、减少动态效果、可换内容及必须保持的规则。修改内容后实测断行和总时长。规范不能代替可播放工程。
 
-从已配置的运行环境或用户提供的受信任 OpenMotion 目录定位 template-catalog.ts 与 mcp.ts。项目可移动，先检查实际路径。此版本未向宿主注册 MCP。经命令授权，Node 22.18+ 使用下列参数，替换尖括号为实际路径并正确引用。桥接器只做本地发现、HyperFrames ZIP 打包和结构回读。
+**纯文档版（`skill-root.zip`）跳过桥接。** 本包不含脚本，不执行下方命令。仍可使用宿主已有能力输出分镜、动效规范和验收清单，未实际渲染的内容要标明。
+
+**目录版或源码版**仅在技能目录中的 `scripts/motion.mjs` 和受信任的 OpenMotion 运行目录均存在、Node.js 版本为 22.18 或更高且已获命令授权时执行下列步骤。缺少任一条件时同样跳过桥接。先确认运行目录中的 `template-catalog.ts` 和 `mcp.ts`，再用实际路径替换尖括号占位符。桥接器仅用于本地发现、HyperFrames ZIP 打包和结构回读，不会向宿主注册 MCP。
 - node --experimental-strip-types "<技能目录>/scripts/motion.mjs" "<运行目录>" check
 - 同一前缀把 check 换为 pack "<源目录>" "<新ZIP>" index.html hyperframes.json MOTION.md assets/示例.png 。文件名按实际逐个列出，只放授权交付文件，入口必需，保留相对路径。
 - 换为 verify "<ZIP>" 回读。文件回读不代表资源已齐全或 Studio 已打开，另测相对引用、渲染和播放。
