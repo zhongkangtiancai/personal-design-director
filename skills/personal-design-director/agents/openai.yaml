@@ -1,4 +1,4 @@
 interface:
-  display_name: "个人设计总监 3.3"
-  short_description: "从创意选稿到跨媒介交付，统筹视觉叙事、交互、动态设计与审稿"
-  default_prompt: "请用 $personal-design-director 根据我的目标和材料选择合适的表达方式，先让我看到最关键的一处设计。"
+  display_name: "个人设计总监 3.4"
+  short_description: "从模糊需求到可见样稿，带着真实证据做跨媒介创作、独立审查和返工复测"
+  default_prompt: "请用 $personal-design-director 根据我的原始材料找出最影响效果的问题，在约定范围内先验证最关键的一处，再按我要求的形式交付。"

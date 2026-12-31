@@ -1,5 +1,15 @@
 # 版本记录
 
+## 3.4.0 · 从试稿到复测
+
+- **专业诊断进入主流程。** 精品、反复修改和观看不适时分别检查 Reframe 与 Sharpen 原技能。可以读取时按任务适配，其余使用内置方法。关键歧义与专业分歧也需验证。清楚的小改不增加整套流程。
+- **用真实样本选工具。** 增加[工具选择与验证依据](skills/personal-design-director/references/tools.md)。区分环境存在、实际调用、产出、查阅和实听。完整包新增 OpenMotion 离线封面对照、静态网页多宽度首屏检查，复用现有依赖。
+- **实景与声画。** 核对取景依据、使用范围和加工方式。新增 [screen](skills/personal-design-director/references/continuity.md) 严格解码、规格校验、音轨对照与可选 Studio 联合审片。分析同一镜头内的背景尺度变化，无法可靠跟踪时明确标为未知。
+- **精品复审。** 保留初稿，条件允许时安排独立审查。复现问题后决定局部修订或整体重排，回到同一页、动作或时间点复测，再验交付副本。只要点评或选稿时守住范围。
+- **升级。** 纯文档版与会话版保留工作方法。目录版优先使用 3.4.0 对应环境，缺少某一组时按顺序查找 3.3.0、3.2.0 兼容目录。不会因升级下载依赖、覆盖已有环境或安装其他技能。
+
+[安装与配置](GUIDE.md) · [3.4.0 下载](https://github.com/zhongkangtiancai/personal-design-director/tree/main/downloads/v3.4.0) · [试用与局限](tests/FIELD-3.4.md) · [上一个正式版](https://github.com/zhongkangtiancai/personal-design-director/releases/tag/v3.3.0)
+
 ## 3.3.0 · 创意导演与跨媒介叙事
 
 - **创意先于工具。** 从目标、证据和观看方式决定由什么主导画面。对产品、决策、教学、实物、科普、交互和公共信息分别处理。核心技能、纯文档和会话版都能使用。

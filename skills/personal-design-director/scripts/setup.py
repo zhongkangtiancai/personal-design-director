@@ -49,6 +49,13 @@ def main():
         print("Core: no external runtime required. Python:", sys.version.split()[0])
         for exe in ["node","npm","ffmpeg","ffprobe"]:
             print(exe, "found" if shutil.which(exe) else "not on PATH")
+        skill = Path(__file__).resolve().parents[1]
+        for method in ("reframe", "sharpen"):
+            ext = skill.parent / method / "SKILL.md"
+            print(method, "sibling file found, read before adapting" if ext.is_file() and not ext.is_symlink() and not ext.parent.is_symlink() else "use built-in method")
+        print("Offline checks: check_copy.py | screen.py (needs FFmpeg and FFprobe)")
+        print("With Studio: studio.py proof, study, review, screen, listen or viewport")
+        print("With OpenMotion: cases.mjs find, board or frames")
         for name in PROFILES:
             folder = profile(name)
             print(name, "present; use check" if folder.is_dir() else "not managed", folder)
@@ -58,7 +65,7 @@ def main():
     if p == "studio":
         script = Path(__file__).resolve().with_name("studio.py")
         if not script.is_file():
-            sys.exit("Missing studio.py. Use the complete 3.3.0 skill directory.")
+            sys.exit("Missing studio.py. Use the complete skill directory.")
         cmd = [sys.executable, "-B", "-X", "utf8", str(script), args.action]
         if args.action == "install" and args.yes:
             cmd.append("--yes")

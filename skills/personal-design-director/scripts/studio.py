@@ -147,7 +147,7 @@ print("Studio imports OK")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["paths", "check", "install", "proof", *COMMANDS])
+    p.add_argument("action", choices=["paths", "check", "install", "proof", "screen", "viewport", *COMMANDS])
     args = p.parse_args(sys.argv[1:2])
     extra = sys.argv[2:]
     if args.action in ("paths", "check") and extra:
@@ -173,6 +173,12 @@ def main():
             print("PLAN ONLY. Use --yes only after approval.")
     else:
         integrity(ROOT)
+        if args.action == "viewport":
+            script = Path(__file__).with_name("viewport.py")
+            sys.exit(subprocess.call([str(py), "-I", "-B", "-X", "utf8", str(script), *extra]))
+        if args.action == "screen":
+            script = Path(__file__).with_name("screen.py")
+            sys.exit(subprocess.call([str(py), "-I", "-B", "-X", "utf8", str(script), "--studio", *extra]))
         if args.action == "proof":
             run(py, "-I", "-B", "-X", "utf8", Path(__file__).with_name("proof.py"), skill, *extra)
         else:

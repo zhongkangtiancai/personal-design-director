@@ -6,6 +6,8 @@
 
 ## 如何选工具
 
+需要交付时先用[工具选择表](tools.md)找最容易误判的一处，实际运行可用工具。自制静态 HTML 可用[本地首屏抽查](runtime.md)对照不同宽度，打开真实截图再调。需要交互时，在授权的测试环境中用浏览器走通操作和恢复，首屏图片不能代替操作结果。
+
 用户明确指定 Figma 工作流时先读 [Figma 协作](figma.md)，保持原有任务范围和交付格式。
 
 需要比较视觉方向时可用 product-design:ideate。已给参考图或网站且希望实现界面时，分别考虑 product-design:image-to-code 或 url-to-code。已有产品流程需系统评审时可用 product-design:audit。原创视觉素材按需使用 imagegen，精准文字、数值和图表另行排版。已有品牌设计系统优先。

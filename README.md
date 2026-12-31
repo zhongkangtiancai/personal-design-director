@@ -1,10 +1,10 @@
-# 个人设计总监 3.3 · Personal Design Director
+# 个人设计总监 3.4 · Personal Design Director
 
 **说不清想要什么风格？先让 AI 用同一份内容做两版，看过再选。**
 
 个人设计总监是一套给 AI 智能体使用的设计工作流。先找出观众应该看懂什么，做出可比较的样稿，再把选中的创意带到 PPT、网页、Figma、海报或视频。核心流程无需额外软件。
 
-[免安装试用](SESSION.md) · [下载安装包](https://github.com/zhongkangtiancai/personal-design-director/tree/main/downloads/v3.3.0) · [安装与配置](GUIDE.md) · [场景示例](EXAMPLES.md) · [智能体安装入口](AGENT_INSTALL.md)
+[免安装试用](SESSION.md) · [下载安装包](https://github.com/zhongkangtiancai/personal-design-director/tree/main/downloads/v3.4.0) · [安装与配置](GUIDE.md) · [场景示例](EXAMPLES.md) · [智能体安装入口](AGENT_INSTALL.md)
 
 > 精品模式。做一张「城市读书会」报名封面，按钮写「留一个座位」。一版让人想走进来，一版让人想开口聊。先给我看样稿。
 
@@ -17,6 +17,20 @@
 **接下来你只需说**「选 A，椅子别动，标题小一点。再让我看看手机上按钮会不会被挡住。」
 
 这是用图像生成工具制作的静态示例。能否生成图片、实现按钮或导出视频，取决于你使用的智能体和已连接工具。
+
+## 3.4 · 改了两次，怎么还不对？
+
+> 第二版从四分之一秒开始有点晕。先动镜头、转场还是声音？只帮我诊断。
+
+给智能体两支匿名测试片。它比对相同区间的声音和 30 对相邻帧，发现旧版格纹大小不变，新版在 1.25 秒内放大约 14.6%。两版首条音轨的采样与起点一致。这次建议先关掉额外推近，保留剪辑和声音，再按原速看。原片保持不动。这个数值只描述测试画面，不能用作眩晕阈值。
+
+| 你遇到的情况 | 3.4 怎么处理 |
+|---|---|
+| “再精致一点”说了几遍仍然没用 | 用 [Reframe 与 Sharpen](skills/personal-design-director/references/method.md) 区分问题，找到能验证的改法。可用时分别读取同级原技能，缺哪份就用相应的内置方法。 |
+| 工具装了不少，不知道到底用上没有 | 先挑[能回答关键问题的工具](skills/personal-design-director/references/tools.md)试一份真实样本。可查本地案例封面、窄屏截图、成片异常、声音差异。打开输出后再决定。 |
+| 第一版乍看不错，发出去才发现问题 | 精品保留候选稿，在权限允许时安排[独立审稿](skills/personal-design-director/references/review.md)，否则标明自审。修订后回到同一位置复查，再打开最终交付件。 |
+
+[查看独立试用和可复现验证](tests/FIELD-3.4.md) · [查看 3.4.0 发行文件](https://github.com/zhongkangtiancai/personal-design-director/releases/tag/v3.4.0)
 
 ## 把这段话发给你的智能体
 
@@ -51,7 +65,7 @@ flowchart TD
     A["目标、内容和交付边界"] --> B["Reframe 澄清要解决的问题<br/>Sharpen 找到风险和验证方法"]
     B --> C["创意导演 · 确定主角、证据和阅读顺序"]
     C -->|参考能帮助决策| D["OpenMotion 检索或自有素材<br/>观察后提炼一种可迁移的关系"]
-    D --> E["在目标媒介先试最难的一处"]
+    D --> E["在目标媒介先试最难的一处，检查实际输出"]
     C -->|已有方向或独立创作| E
     E -->|需要选稿| F["同题对照，按要求停在样稿"]
     F -->|用户选择后| G["锁定事实和识别，按媒介重排"]
@@ -62,12 +76,12 @@ flowchart TD
     H --> K["按媒介复核事实、表达与实际使用"]
     I --> K
     J --> K
-    K -->|有问题| L["局部修正，沿原路径复测"]
+    K -->|有问题| L["复现问题，修正后沿原路径复测"]
     L --> K
     K -->|达到目标| M["交付文件、验证范围和限制"]
 ```
 
-**快速**适合小改，沿用已有风格。**专业**适合正式交付，先验证最容易出错的部分。**精品**适合重要项目，先比较不同方向。说「只点评」就不改稿，说「直接出成品」就不强制中途选稿。
+**快速**适合小改，沿用已有风格。**专业**适合正式交付，先验证最容易出错的部分。**精品**适合重要项目，先诊断、试最难的一处，再审稿和复测。说「只点评」就不改稿，说「直接出成品」就不强制中途选稿。
 
 ## 团队里的角色如何分工
 
@@ -106,4 +120,4 @@ flowchart TD
 
 纯聊天环境无法替你写入本机。Figma 需要单独授权，图片、配音等服务可能有费用。没有逐一实测所有客户端。只有实际渲染、操作或回放过的部分才应报告为已验证。
 
-[3.3 升级记录](CHANGELOG.md) · [试用记录与局限](tests/FIELD.md) · [技能源码](skills/personal-design-director/SKILL.md) · [第三方工具和许可](NOTICE.md) · [MIT](LICENSE)
+[3.4 升级记录](CHANGELOG.md) · [试用记录与局限](tests/FIELD-3.4.md) · [技能源码](skills/personal-design-director/SKILL.md) · [第三方工具和许可](NOTICE.md) · [MIT](LICENSE)

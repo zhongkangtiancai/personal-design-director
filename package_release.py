@@ -6,9 +6,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SKILL = ROOT / "skills" / "personal-design-director"
-REFERENCES = ("cases", "direction", "figma", "method", "preferences", "review",
-              "runtime", "studio", "video", "visual")
-SCRIPTS = ("cases.mjs", "motion.mjs", "proof.py", "setup.py", "studio.py", "profiles.py", "check_copy.py")
+REFERENCES = ("cases", "continuity", "direction", "figma", "method", "preferences", "review",
+              "runtime", "studio", "tools", "video", "visual")
+SCRIPTS = ("cases.mjs", "motion.mjs", "proof.py", "setup.py", "studio.py", "profiles.py", "check_copy.py", "screen.py", "viewport.py")
 LEGAL = ("LICENSE", "NOTICE.md")
 
 
@@ -22,7 +22,7 @@ def lite_text(path, text):
         text = head + marker + rest.split(marker)[1]
     if path == "references/video.md":
         text, _ = text.split("**目录版或源码版**")
-    if path in ("references/studio.md", "references/review.md"):
+    if path in ("references/studio.md", "references/review.md", "references/continuity.md"):
         text, _ = text.split("## 本地工具（完整包）")
     if "scripts/" in text or "scripts\\" in text:
         raise ValueError("Script reference in documentation edition: " + path)

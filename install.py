@@ -31,7 +31,9 @@ def main():
     target = parent.resolve() / NAME
     manifest = inventory(SRC)
     for rel in ["SKILL.md", "references/runtime.md", "references/studio.md",
-                "references/direction.md", "references/review.md", "scripts/check_copy.py", "scripts/profiles.py",
+                "references/direction.md", "references/review.md", "references/method.md",
+                "references/tools.md", "references/continuity.md", "scripts/screen.py",
+                "scripts/check_copy.py", "scripts/viewport.py", "scripts/profiles.py",
                 "scripts/setup.py", "scripts/studio.py", "scripts/proof.py"]:
         if Path(rel) not in manifest:
             raise ValueError("Incomplete source: " + rel)

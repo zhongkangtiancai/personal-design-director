@@ -70,15 +70,23 @@ class DirectionTests(unittest.TestCase):
         with TemporaryDirectory(dir=".") as tmp:
             home = Path(tmp)
             fresh = profiles.profile("studio", home)
-            self.assertEqual(fresh.parent.name, "3.3.0")
+            self.assertEqual(fresh.parent.name, "3.4.0")
             self.assertFalse(fresh.parent.exists())
             prior = home / ".personal-design-director" / "3.2.0" / "studio"
             prior.mkdir(parents=True)
             self.assertEqual(profiles.profile("studio", home), prior)
             self.assertEqual(profiles.profile("web", home).parent, fresh.parent)
+            recent = prior.parents[1] / "3.3.0" / "studio"
+            recent.mkdir(parents=True)
+            self.assertEqual(profiles.profile("studio", home), recent)
             fresh.mkdir(parents=True)
             self.assertEqual(profiles.profile("studio", home), fresh)
-            self.assertTrue(prior.is_dir())
+            self.assertTrue(prior.is_dir() and recent.is_dir())
+            clash = fresh.parent / "office"
+            clash.write_bytes(b"custom")
+            with self.assertRaises(ValueError):
+                profiles.profile("office", home)
+            self.assertEqual(clash.read_bytes(), b"custom")
             with self.assertRaises(ValueError):
                 profiles.profile("../outside", home)
 

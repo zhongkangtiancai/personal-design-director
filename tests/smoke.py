@@ -22,14 +22,22 @@ with tempfile.TemporaryDirectory(dir=".") as folder:
     run(*cmd,"--verify")
     target=root/skill.name
     setup=str(target/"scripts/setup.py")
-    run(setup,"doctor")
+    plain=run(setup,"doctor")
+    assert all((name + " use built-in method").encode() in plain for name in ("reframe","sharpen"))
+    for name in ("reframe","sharpen"):
+        (root/name).mkdir()
+        (root/name/"SKILL.md").write_text("Private test description",encoding="utf8")
+        info=run(setup,"doctor")
+        assert (name+" sibling file found").encode() in info and b"Private test" not in info
+        if name=="reframe":
+            assert b"sharpen use built-in method" in info
     for profile in ["office","web","video","motion","studio"]:
         assert b"PLAN ONLY" in run(setup,"install",profile)
     f=target/"SKILL.md"
     f.write_text("custom",encoding="utf8")
     run(*cmd,ok=False)
     assert f.read_text()=="custom"
-for p in [*Path(".").glob("*.md"),*skill.rglob("*.md")]:
+for p in [*Path(".").glob("*.md"),*skill.rglob("*.md"),Path("tests/FIELD-3.4.md")]:
     for link in re.findall(r"\]\(([^)]+)\)",p.read_text("utf8")):
         if not link.startswith(("https://","#")):
             assert (p.parent/link).is_file(), (p,link)
